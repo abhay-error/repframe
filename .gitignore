@@ -1,0 +1,7 @@
+data/
+.env
+music/*
+!music/.gitkeep
+packs/*
+!packs/.gitkeep
+.DS_Store

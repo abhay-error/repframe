@@ -1,0 +1,11 @@
+{
+  "name": "repframe",
+  "version": "1.0.0",
+  "description": "A local 3D exercise library that turns exercise videos into rotating muscle animations.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server.mjs", "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "keywords": ["fitness", "exercise", "3d", "webgl2", "pose-estimation", "motion-capture", "workout"]
+}

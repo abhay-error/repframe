@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff">
+<title>Repframe: 3D exercise library</title>
+<meta name="description" content="A 3D exercise library that runs on your computer. Turn exercise videos into rotating muscle animations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2315151f'/%3E%3Cpath d='M9 11v10M23 11v10M9 16h14' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+</head>
+<body>
+<svg hidden><defs>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 6v12M15.5 6v12"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4 4"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><circle cx="7.5" cy="17" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/><path d="M10 17V7l9-2v10"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v10m-4.5-4L12 15.5 16.500 11M6 19h12"/></symbol><symbol id="i-body" viewBox="0 0 24 24"><circle cx="12" cy="5.500" r="2"/><path d="M5 10h14M12 10v5m0 0-3 5m3-5 3 5"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="4" y="6" width="11" height="12" rx="2.500"/><path d="m15 11 5-3v8l-5-3"/></symbol>
+</defs></svg>
+<header><div class="bar-top"><a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 11v10M23 11v10M9 16h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>Repframe</a>
+  <nav aria-label="Main"><a href="#library" data-go="catalog">Library</a><a href="#library" data-go="discover">Find exercises</a></nav><button id="music-toggle" class="quiet" aria-controls="music"><svg><use href="#i-music"/></svg><span>Music</span></button></div></header>
+<main>
+<section class="hero">
+  <div class="copy"><h1>See how every rep moves.</h1><p id="intro"></p><div class="row-actions"><a class="primary" href="#library" data-go="discover">Find exercises</a><a class="secondary" href="#library" data-go="catalog">Open library</a></div></div>
+  <canvas id="hero" width="620" height="620" role="img"></canvas>
+  <div class="hero-bar"><button id="hero-play" class="round"></button><div><strong id="hero-name"></strong><span id="hero-muscles"></span></div><button id="hero-prev" class="round" aria-label="Previous exercise"><svg><use href="#i-left"/></svg></button><button id="hero-next" class="round" aria-label="Next exercise"><svg><use href="#i-right"/></svg></button></div>
+</section>
+<div id="library">
+<section id="catalog" aria-labelledby="catalog-title">
+  <div class="title"><h2 id="catalog-title">Library</h2><span id="count" role="status"></span><button id="clear" class="quiet" hidden>Clear filters</button><button id="csv" class="quiet"><svg><use href="#i-down"/></svg>CSV</button></div>
+  <div class="filters"><label class="search"><svg><use href="#i-search"/></svg><input id="query" type="search" placeholder="Exercise, muscle or equipment" aria-label="Search your library"></label>
+    <select id="muscle" aria-label="Muscle"></select><select id="equipment" aria-label="Equipment"></select><select id="pattern" aria-label="Movement"></select><select id="level" aria-label="Level"></select></div>
+  <div id="grid" class="cards"></div><p id="empty" hidden>No exercise matches. Try fewer filters or another word.</p>
+</section>
+<section id="discover" aria-labelledby="discover-title" hidden>
+  <div class="title"><h2 id="discover-title">Find exercises</h2></div>
+  <form id="discover-form" class="searchbar"><label class="search"><svg><use href="#i-search"/></svg><input id="d-query" type="search" placeholder="Pistol squat, RDL, shoulder mobility" aria-label="Search the web for exercises"></label><button class="primary">Search</button></form>
+  <div class="filters four"><select id="f-source" aria-label="Source"><option value="">All sources</option><option value="videos">YouTube</option><option value="databases">Exercise databases</option><option value="articles">Articles</option></select>
+    <select id="f-muscle" aria-label="Muscle"></select><select id="f-equipment" aria-label="Equipment"></select><select id="f-level" aria-label="Level"></select></div>
+  <div class="maker"><div><h3>Turn a video into a 3D exercise</h3><p>Paste a YouTube link or choose a video file. The mannequin copies the person’s movement.</p></div>
+    <form id="paste-form" class="searchbar"><input id="paste" placeholder="YouTube link" aria-label="YouTube link" required><button class="primary">Use link</button><label class="secondary file">Choose file<input id="own-file" type="file" accept="video/*"></label></form><p id="paste-note" role="status"></p></div>
+  <div id="results"></div>
+</section></div>
+</main>
+<div id="toast" role="status"></div>
+<aside id="music" aria-label="Music">
+  <div class="title"><h2>Music</h2><button id="music-close" class="round" aria-label="Close music"><svg><use href="#i-close"/></svg></button></div>
+  <div id="player"></div>
+  <form id="music-form" class="searchbar"><input id="music-input" placeholder="Paste a playlist link or search" aria-label="Playlist link or search"><button class="secondary">Go</button></form>
+  <p id="music-note" role="status"></p><div id="found"></div>
+  <h3>Playlists</h3><ul id="playlists"></ul>
+  <h3>My files</h3><p id="files-empty">Put MP3, M4A, WAV, OGG or FLAC files in the app’s <b>music</b> folder, then refresh.</p>
+  <div id="files"><audio id="audio" controls></audio><div class="tools"><button id="previous" class="round" aria-label="Previous track"><svg><use href="#i-left"/></svg></button><button id="next" class="round" aria-label="Next track"><svg><use href="#i-right"/></svg></button><label class="check"><input id="shuffle" type="checkbox">Shuffle</label></div><ul id="tracks"></ul></div>
+  <button id="refresh" class="quiet">Refresh files</button>
+</aside>
+<dialog id="detail" aria-labelledby="d-name"><button id="close" class="round close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="split"><div class="visual"><div id="stage" class="stage"><canvas id="d-canvas" width="620" height="620" role="img"></canvas><video id="d-video" muted loop playsinline controls hidden></video><button id="d-play" class="round float"></button></div>
+      <div class="tools" id="tools"><div class="segments" role="group" aria-label="Background"><button data-bg="light">Light</button><button data-bg="green">Green</button><button data-bg="transparent">Transparent</button></div><button id="png" class="quiet"><svg><use href="#i-down"/></svg>PNG</button><button id="webm" class="quiet"><svg><use href="#i-down"/></svg>Video</button></div>
+      <p id="note" role="status"></p><div id="d-media" class="media"></div></div>
+    <div class="info"><h2 id="d-name" tabindex="-1"></h2><dl id="facts"></dl><h3>How to do it</h3><ol id="steps"></ol><div class="tools"><button id="d-find" class="secondary">Find videos</button><button id="d-edit" class="quiet" hidden>Edit</button><button id="d-remove" class="quiet" hidden>Remove</button></div><p id="d-note" role="alert"></p><details><summary>JSON profile</summary><pre id="json"></pre></details></div></div>
+</dialog>
+<dialog id="add" aria-labelledby="a-title"><button type="button" id="a-close" class="round close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  <form id="a-form" class="split"><div class="visual"><div id="a-stage" class="stage"><canvas id="a-canvas" width="620" height="620" role="img" aria-label="Animation preview"></canvas><button type="button" id="a-play" class="round float"></button></div><div id="a-media" class="media"></div></div>
+  <div class="info fields"><h2 id="a-title" tabindex="-1">Add to library</h2><label>Name<input id="a-name" maxlength="100" required></label>
+    <fieldset id="a-capture"><legend>Copy the movement from video</legend><p id="c-help"></p><div class="tools"><button type="button" id="c-start" class="secondary"><svg><use href="#i-body"/></svg><span></span></button><label class="quiet file"><svg><use href="#i-film"/></svg>Choose file<input id="c-file" type="file" accept="video/*"></label></div>
+      <progress id="c-progress" max="1" hidden></progress><p id="c-note" role="status"></p><label class="check" id="c-even-row" hidden><input id="c-even" type="checkbox">Even out left and right</label></fieldset>
+    <div class="pair"><label>Animation<select id="a-motion"></select></label><label>Equipment<select id="a-gear"></select></label></div><p id="a-match"></p>
+    <fieldset><legend>Muscles worked</legend><div id="a-muscles"></div></fieldset>
+    <button id="a-save" class="primary">Add to library</button><p id="a-note" role="alert"></p><h3>How to do it</h3><p id="a-borrowed"></p><ol id="a-steps"></ol><div id="a-credit"></div></div></form>
+</dialog>
+</body></html>
